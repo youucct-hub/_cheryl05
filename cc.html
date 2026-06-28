@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cheryl | Portfolio</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0f1014;
+  --bg-soft:#151821;
+  --card:#171a22;
+  --card-2:#1b1f29;
+  --text:#f5f1ea;
+  --muted:#b9b3a7;
+  --gold:#d4af37;
+  --gold-soft:#f0d98c;
+  --line:rgba(255,255,255,0.08);
+  --glass:rgba(255,255,255,0.06);
+  --shadow:0 20px 60px rgba(0,0,0,0.35);
+}
+
+*{box-sizing:border-box;}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  font-family:Inter, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(212,175,55,0.08), transparent 30%),
+    radial-gradient(circle at top right, rgba(255,255,255,0.06), transparent 25%),
+    linear-gradient(180deg, #0e1015 0%, #131720 40%, #10131a 100%);
+  color:var(--text);
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* subtle grain */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:0.05;
+  background-image:
+    radial-gradient(rgba(255,255,255,0.35) 0.6px, transparent 0.6px);
+  background-size:4px 4px;
+}
+
+/* ambient glow */
+body::after{
+  content:"";
+  position:fixed;
+  width:50vw;
+  height:50vw;
+  right:-15vw;
+  top:-10vw;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(212,175,55,0.12), transparent 60%);
+  filter:blur(30px);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ===== top floating page indicator ===== */
+#pageIndicator{
+  position:fixed;
+  top:18px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:10001;
+  font-size:11px;
+  letter-spacing:3px;
+  color:rgba(255,255,255,0.65);
+  padding:8px 16px;
+  border:1px solid rgba(255,255,255,0.08);
+  background:rgba(15,16,20,0.48);
+  backdrop-filter:blur(14px);
+  border-radius:999px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+
+/* ===== language switch ===== */
+.lang{
+  position:fixed;
+  top:16px;
+  right:18px;
+  z-index:10002;
+  background:rgba(255,255,255,0.08);
+  color:#fff;
+  padding:10px 14px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.12);
+  backdrop-filter:blur(14px);
+  font-size:12px;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:0.35s ease;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+.lang:hover{
+  transform:translateY(-2px);
+  border-color:rgba(212,175,55,0.35);
+  box-shadow:0 16px 40px rgba(0,0,0,0.28), 0 0 0 1px rgba(212,175,55,0.1) inset;
+}
+
+/* ===== nav ===== */
+nav{
+  position:fixed;
+  top:58px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:9999;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:18px;
+  padding:12px 20px;
+  background:rgba(15,16,20,0.5);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:999px;
+  backdrop-filter:blur(16px);
+  box-shadow:0 12px 34px rgba(0,0,0,0.25);
+  flex-wrap:wrap;
+  max-width:calc(100% - 40px);
+}
+nav a{
+  font-size:11px;
+  letter-spacing:3px;
+  text-decoration:none;
+  color:rgba(255,255,255,0.82);
+  text-transform:uppercase;
+  transition:0.3s ease;
+  position:relative;
+}
+nav a:hover{
+  color:var(--gold-soft);
+}
+nav a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:1px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  transition:0.35s ease;
+}
+nav a:hover::after{
+  width:100%;
+}
+
+/* ===== section shared ===== */
+section, footer{
+  position:relative;
+  z-index:1;
+}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1.08fr 0.92fr;
+  align-items:stretch;
+  padding:120px 32px 48px;
+  gap:24px;
+  position:relative;
+}
+
+.hero::before{
+  content:"CHERYL";
+  position:absolute;
+  right:3%;
+  top:14%;
+  font-family:"Playfair Display", serif;
+  font-size:min(18vw, 220px);
+  color:rgba(255,255,255,0.035);
+  letter-spacing:8px;
+  z-index:0;
+  pointer-events:none;
+  line-height:0.9;
+}
+
+.hero-left{
+  position:relative;
+  min-height:760px;
+  border-radius:28px;
+  overflow:hidden;
+  background:#0d0f14;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(255,255,255,0.06);
+  isolation:isolate;
+}
+
+.hero-left img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  transition:opacity 1.1s ease, transform 7s ease;
+  transform:scale(1.03);
+}
+
+.hero-left img.active{
+  opacity:1;
+  transform:scale(1.08);
+}
+
+.hero-left::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.35) 100%),
+    linear-gradient(90deg, rgba(10,10,10,0.38) 0%, rgba(10,10,10,0.08) 45%, rgba(212,175,55,0.08) 100%);
+  pointer-events:none;
+}
+
+.hero-left::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255,255,255,0.18), transparent 24%),
+    radial-gradient(circle at 85% 78%, rgba(212,175,55,0.16), transparent 28%);
+  mix-blend-mode:screen;
+  opacity:0.6;
+}
+
+/* hero futuristic frame */
+.hero-frame{
+  position:absolute;
+  inset:18px;
+  z-index:4;
+  pointer-events:none;
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:22px;
+}
+.hero-frame::before,
+.hero-frame::after{
+  content:"";
+  position:absolute;
+  width:110px;
+  height:110px;
+  border:1px solid rgba(212,175,55,0.28);
+}
+.hero-frame::before{
+  left:-1px;
+  top:-1px;
+  border-right:none;
+  border-bottom:none;
+  border-top-left-radius:22px;
+}
+.hero-frame::after{
+  right:-1px;
+  bottom:-1px;
+  border-left:none;
+  border-top:none;
+  border-bottom-right-radius:22px;
+}
+
+/* hero small labels */
+.hero-meta{
+  position:absolute;
+  left:28px;
+  top:28px;
+  z-index:5;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.hero-chip{
+  font-size:11px;
+  letter-spacing:2px;
+  color:rgba(255,255,255,0.78);
+  padding:8px 12px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.1);
+  background:rgba(15,16,20,0.35);
+  backdrop-filter:blur(10px);
+}
+
+.hero-counter{
+  position:absolute;
+  left:30px;
+  bottom:28px;
+  z-index:5;
+  color:rgba(255,255,255,0.8);
+  font-size:12px;
+  letter-spacing:2px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.hero-counter-line{
+  width:60px;
+  height:1px;
+  background:linear-gradient(90deg, rgba(212,175,55,0.85), transparent);
+}
+
+/* ===== right content ===== */
+.hero-right{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:760px;
+  position:relative;
+}
+
+.box{
+  width:100%;
+  max-width:560px;
+  position:relative;
+  padding:44px 34px 34px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.03));
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:28px;
+  backdrop-filter:blur(18px);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+
+.box::before{
+  content:"MODEL FILE / 2026";
+  position:absolute;
+  right:24px;
+  top:22px;
+  font-size:11px;
+  letter-spacing:3px;
+  color:rgba(255,255,255,0.35);
+}
+
+.box::after{
+  content:"";
+  position:absolute;
+  left:-30%;
+  top:0;
+  width:60%;
+  height:100%;
+  background:linear-gradient(90deg, transparent, rgba(212,175,55,0.06), transparent);
+  transform:skewX(-24deg);
+  animation:boxSweep 8s linear infinite;
+  pointer-events:none;
+}
+@keyframes boxSweep{
+  0%{ left:-50%; }
+  100%{ left:120%; }
+}
+
+.hero-kicker{
+  font-size:11px;
+  letter-spacing:4px;
+  color:var(--gold-soft);
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+
+h1{
+  margin:0;
+  font-family:"Playfair Display", serif;
+  font-size:86px;
+  line-height:0.95;
+  position:relative;
+  display:inline-block;
+  color:#fff;
+  letter-spacing:1px;
+}
+
+/* gold shimmer on Cheryl */
+h1::after{
+  content:"Cheryl";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    120deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0) 20%,
+    rgba(212,175,55,0.25) 35%,
+    rgba(255,237,181,0.95) 48%,
+    rgba(212,175,55,0.25) 60%,
+    rgba(255,255,255,0) 75%,
+    rgba(255,255,255,0) 100%
+  );
+  background-size:220% 100%;
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:goldShine 4.5s linear infinite;
+  pointer-events:none;
+}
+@keyframes goldShine{
+  0%{background-position:-180% 0;}
+  100%{background-position:220% 0;}
+}
+
+.title-line{
+  width:120px;
+  height:1px;
+  background:linear-gradient(90deg, var(--gold), transparent);
+  margin:18px 0 16px;
+}
+
+.tag{
+  font-size:11px;
+  letter-spacing:4px;
+  opacity:0.75;
+  color:rgba(255,255,255,0.82);
+  text-transform:uppercase;
+}
+
+.bio{
+  margin-top:24px;
+  font-size:14px;
+  line-height:2;
+  color:#f3efe7;
+  white-space:pre-line;
+}
+
+.edu{
+  margin-top:20px;
+  padding:16px 18px;
+  border:1px solid rgba(212,175,55,0.16);
+  border-radius:18px;
+  background:rgba(255,255,255,0.03);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,0.03);
+}
+.edu-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 18px;
+  align-items:center;
+  font-size:13px;
+  color:#f3efe7;
+}
+.edu-bullet{
+  color:var(--gold-soft);
+  font-size:14px;
+}
+
+/* ===== comcard stats ===== */
+.comp{
+  margin-top:24px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px 20px;
+}
+
+.comp-item{
+  position:relative;
+  padding:14px 16px;
+  border-radius:18px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.025));
+  border:1px solid rgba(255,255,255,0.08);
+  overflow:hidden;
+}
+.comp-item::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg, transparent, rgba(212,175,55,0.06), transparent);
+  opacity:0;
+  transition:0.35s ease;
+}
+.comp-item:hover::before{
+  opacity:1;
+}
+.comp-label{
+  font-size:11px;
+  letter-spacing:3px;
+  color:rgba(255,255,255,0.55);
+  margin-bottom:10px;
+}
+.comp-value{
+  font-size:18px;
+  font-weight:600;
+  color:#fff;
+}
+
+/* ===== section title ===== */
+.section-title-wrap{
+  max-width:1240px;
+  margin:0 auto 28px;
+  padding:0 32px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:20px;
+}
+.section-kicker{
+  font-size:11px;
+  letter-spacing:4px;
+  color:var(--gold-soft);
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+.section-title{
+  margin:0;
+  font-family:"Playfair Display", serif;
+  font-size:52px;
+  color:#fff;
+  line-height:1;
+}
+.section-desc{
+  max-width:420px;
+  color:rgba(255,255,255,0.62);
+  font-size:13px;
+  line-height:1.9;
+  text-align:right;
+}
+
+/* ===== portfolio section ===== */
+.portfolio-section{
+  padding:48px 0 24px;
+}
+
+.types{
+  max-width:1240px;
+  margin:0 auto;
+  padding:0 32px 40px;
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:22px;
+}
+
+.card{
+  position:relative;
+  min-height:460px;
+  border-radius:28px;
+  overflow:hidden;
+  cursor:pointer;
+  background-size:cover;
+  background-position:center;
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:var(--shadow);
+  transition:transform 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;
+  isolation:isolate;
+}
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 30px 70px rgba(0,0,0,0.4);
+  border-color:rgba(212,175,55,0.25);
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(180deg, rgba(8,8,10,0.1) 0%, rgba(8,8,10,0.08) 35%, rgba(8,8,10,0.8) 100%),
+    linear-gradient(120deg, rgba(212,175,55,0.08), transparent 35%, transparent 60%, rgba(255,255,255,0.08));
+  z-index:1;
+}
+
+.card::after{
+  content:"";
+  position:absolute;
+  inset:16px;
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:20px;
+  z-index:2;
+  pointer-events:none;
+}
+
+.card-glow{
+  position:absolute;
+  inset:auto auto 0 0;
+  width:70%;
+  height:40%;
+  background:radial-gradient(circle at bottom left, rgba(212,175,55,0.2), transparent 70%);
+  z-index:1;
+  pointer-events:none;
+}
+
+.card-content{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.card-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+}
+
+.card-number{
+  font-size:12px;
+  letter-spacing:3px;
+  color:rgba(255,255,255,0.82);
+  padding:8px 12px;
+  border-radius:999px;
+  background:rgba(10,10,14,0.32);
+  border:1px solid rgba(255,255,255,0.12);
+  backdrop-filter:blur(10px);
+}
+
+.card-chip{
+  font-size:10px;
+  letter-spacing:3px;
+  color:var(--gold-soft);
+  text-transform:uppercase;
+}
+
+.card-bottom h3{
+  margin:0 0 8px;
+  font-family:"Playfair Display", serif;
+  font-size:40px;
+  color:#fff;
+}
+.card-bottom p{
+  margin:0;
+  font-size:13px;
+  line-height:1.8;
+  color:rgba(255,255,255,0.76);
+  white-space:normal;
+}
+
+/* ===== viewer ===== */
+.viewer{
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  display:none;
+  overflow-y:auto;
+  background:
+    radial-gradient(circle at top left, rgba(212,175,55,0.08), transparent 25%),
+    linear-gradient(180deg, #11141b 0%, #0d1016 100%);
+  padding:120px 32px 50px;
+}
+.viewer.active{
+  display:block;
+}
+
+.viewer::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size:40px 40px;
+  opacity:0.15;
+}
+
+.viewer-inner{
+  position:relative;
+  max-width:1180px;
+  margin:0 auto;
+  z-index:1;
+}
+
+.close{
+  position:fixed;
+  top:18px;
+  left:18px;
+  z-index:100000;
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:24px;
+  color:#fff;
+  cursor:pointer;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.12);
+  backdrop-filter:blur(14px);
+  box-shadow:0 14px 40px rgba(0,0,0,0.25);
+  transition:0.35s ease;
+}
+.close:hover{
+  transform:translateY(-2px);
+  border-color:rgba(212,175,55,0.3);
+  color:var(--gold-soft);
+}
+
+.page-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 16px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.08);
+  color:rgba(255,255,255,0.82);
+  letter-spacing:3px;
+  font-size:11px;
+  text-transform:uppercase;
+  margin-bottom:18px;
+}
+.page-tag::before{
+  content:"";
+  width:36px;
+  height:1px;
+  background:linear-gradient(90deg, var(--gold), transparent);
+}
+
+.viewer-title{
+  margin:0 0 10px;
+  font-family:"Playfair Display", serif;
+  font-size:48px;
+  color:#fff;
+}
+.viewer-desc{
+  max-width:720px;
+  font-size:14px;
+  line-height:1.9;
+  color:rgba(255,255,255,0.68);
+  margin-bottom:34px;
+}
+
+/* ===== portrait / event lookbook ===== */
+.lookbook-list{
+  display:flex;
+  flex-direction:column;
+  gap:30px;
+}
+
+.lookbook-item{
+  background:linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.02));
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:28px;
+  padding:22px;
+  box-shadow:var(--shadow);
+}
+
+.lookbook-no{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+  color:var(--gold-soft);
+  font-size:12px;
+  letter-spacing:3px;
+}
+.lookbook-no::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:linear-gradient(90deg, rgba(212,175,55,0.6), rgba(255,255,255,0.05));
+}
+
+.lookbook-media{
+  width:100%;
+  overflow:hidden;
+  border-radius:22px;
+  background:#0d0f14;
+  border:1px solid rgba(255,255,255,0.06);
+}
+.lookbook-media img{
+  width:100%;
+  height:auto;
+  display:block;
+  object-fit:contain;
+}
+
+/* ===== commercial videos ===== */
+.video-list{
+  display:flex;
+  flex-direction:column;
+  gap:28px;
+}
+.video-item{
+  background:linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.02));
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:28px;
+  padding:22px;
+  box-shadow:var(--shadow);
+}
+.video-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:16px;
+  flex-wrap:wrap;
+}
+.video-no{
+  color:var(--gold-soft);
+  font-size:12px;
+  letter-spacing:3px;
+}
+.video-title{
+  font-size:13px;
+  letter-spacing:2px;
+  color:rgba(255,255,255,0.75);
+  text-transform:uppercase;
+}
+.video-frame{
+  border-radius:22px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.08);
+  background:#0b0d12;
+}
+.video-frame video{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:78vh;
+  background:#000;
+}
+
+/* ===== contact ===== */
+footer{
+  padding:60px 32px 90px;
+}
+
+.contact-wrap{
+  max-width:1240px;
+  margin:0 auto;
+  padding:36px;
+  border-radius:30px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.025));
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.contact-wrap::before{
+  content:"CONTACT";
+  position:absolute;
+  right:24px;
+  top:20px;
+  font-family:"Playfair Display", serif;
+  font-size:84px;
+  color:rgba(255,255,255,0.03);
+  line-height:1;
+  pointer-events:none;
+}
+.contact-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:24px;
+  margin-bottom:26px;
+  flex-wrap:wrap;
+}
+.contact-title-wrap h2{
+  margin:8px 0 0;
+  font-family:"Playfair Display", serif;
+  font-size:48px;
+  color:#fff;
+}
+.contact-title-wrap .section-kicker{
+  margin-bottom:0;
+}
+.contact-text{
+  max-width:540px;
+  color:rgba(255,255,255,0.72);
+  font-size:14px;
+  line-height:2;
+}
+
+.social{
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+  margin-top:18px;
+}
+
+.social a{
+  text-decoration:none;
+  color:#fff;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:14px 18px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  transition:0.35s ease;
+  letter-spacing:1px;
+}
+.social a:hover{
+  transform:translateY(-3px);
+  border-color:rgba(212,175,55,0.28);
+  color:var(--gold-soft);
+  box-shadow:0 18px 40px rgba(0,0,0,0.25);
+}
+.social i{
+  font-size:18px;
+}
+
+.contact-bottom-tag{
+  margin-top:28px;
+  font-size:11px;
+  letter-spacing:3px;
+  color:rgba(255,255,255,0.42);
+  text-transform:uppercase;
+}
+
+/* ===== reveal ===== */
+.reveal{
+  opacity:0;
+  transform:translateY(26px);
+  transition:opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ===== mobile ===== */
+@media (max-width:1100px){
+  .hero{
+    grid-template-columns:1fr;
+    padding:128px 22px 36px;
+  }
+
+  .hero-left,
+  .hero-right{
+    min-height:auto;
+  }
+
+  .hero-left{
+    min-height:72vh;
+  }
+
+  .hero-right{
+    padding:0;
+  }
+
+  .box{
+    max-width:none;
+  }
+
+  .types{
+    grid-template-columns:1fr;
+  }
+
+  .section-title-wrap{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .section-desc{
+    text-align:left;
+  }
+}
+
+@media (max-width:768px){
+  #pageIndicator{
+    top:14px;
+    max-width:calc(100% - 120px);
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+
+  .lang{
+    top:14px;
+    right:14px;
+    padding:9px 12px;
+    font-size:11px;
+  }
+
+  nav{
+    top:62px;
+    gap:12px;
+    padding:12px 14px;
+    max-width:calc(100% - 24px);
+  }
+
+  nav a{
+    font-size:10px;
+    letter-spacing:2px;
+  }
+
+  .hero{
+    padding:122px 14px 24px;
+    gap:18px;
+  }
+
+  .hero::before{
+    font-size:26vw;
+    top:10%;
+    right:2%;
+  }
+
+  .hero-left{
+    min-height:58vh;
+    border-radius:22px;
+  }
+
+  .hero-meta{
+    left:16px;
+    top:16px;
+    gap:8px;
+  }
+  .hero-chip{
+    font-size:10px;
+    padding:7px 10px;
+  }
+
+  .hero-counter{
+    left:16px;
+    bottom:16px;
+    font-size:10px;
+  }
+
+  .box{
+    padding:28px 18px 22px;
+    border-radius:22px;
+  }
+
+  .box::before{
+    right:16px;
+    top:16px;
+    font-size:10px;
+    letter-spacing:2px;
+  }
+
+  .hero-kicker{
+    font-size:10px;
+    letter-spacing:3px;
+  }
+
+  h1{
+    font-size:52px;
+  }
+
+  .title-line{
+    width:90px;
+    margin:14px 0 12px;
+  }
+
+  .tag{
+    font-size:10px;
+    letter-spacing:2px;
+    line-height:1.7;
+  }
+
+  .bio{
+    font-size:13px;
+    line-height:1.95;
+  }
+
+  .edu{
+    padding:14px;
+    border-radius:16px;
+  }
+
+  .edu-row{
+    font-size:12px;
+    gap:8px 12px;
+  }
+
+  .comp{
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+
+  .comp-item{
+    padding:12px 13px;
+    border-radius:16px;
+  }
+
+  .comp-label{
+    font-size:10px;
+    letter-spacing:2px;
+    margin-bottom:8px;
+  }
+
+  .comp-value{
+    font-size:15px;
+  }
+
+  .section-title-wrap{
+    padding:0 14px;
+    margin-bottom:20px;
+  }
+
+  .section-title{
+    font-size:36px;
+  }
+
+  .section-desc{
+    font-size:12px;
+    line-height:1.8;
+  }
+
+  .types{
+    padding:0 14px 24px;
+    gap:16px;
+  }
+
+  .card{
+    min-height:340px;
+    border-radius:22px;
+  }
+
+  .card::after{
+    inset:12px;
+    border-radius:16px;
+  }
+
+  .card-content{
+    padding:18px;
+  }
+
+  .card-bottom h3{
+    font-size:30px;
+  }
+
+  .card-bottom p{
+    font-size:12px;
+  }
+
+  .viewer{
+    padding:100px 14px 24px;
+  }
+
+  .close{
+    width:44px;
+    height:44px;
+    top:14px;
+    left:14px;
+    font-size:22px;
+  }
+
+  .page-tag{
+    font-size:10px;
+    letter-spacing:2px;
+    padding:9px 13px;
+  }
+
+  .viewer-title{
+    font-size:34px;
+  }
+
+  .viewer-desc{
+    font-size:13px;
+    margin-bottom:24px;
+  }
+
+  .lookbook-item,
+  .video-item{
+    padding:14px;
+    border-radius:20px;
+  }
+
+  .lookbook-media,
+  .video-frame{
+    border-radius:16px;
+  }
+
+  footer{
+    padding:36px 14px 70px;
+  }
+
+  .contact-wrap{
+    padding:24px 18px;
+    border-radius:22px;
+  }
+
+  .contact-wrap::before{
+    font-size:56px;
+    top:16px;
+    right:16px;
+  }
+
+  .contact-title-wrap h2{
+    font-size:34px;
+  }
+
+  .contact-text{
+    font-size:13px;
+    line-height:1.9;
+  }
+
+  .social{
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+  .social a{
+    justify-content:center;
+    width:100%;
+  }
+}
+
+/*==========================
+   PORTRAIT GALLERY
+==========================*/
+
+.portrait-gallery{
+    margin-top:30px;
+}
+
+.gallery-stage{
+    position:relative;
+    width:100%;
+    overflow:hidden;
+    border-radius:24px;
+    background:#111;
+}
+
+.gallery-track{
+    display:flex;
+    transition:transform .45s ease;
+}
+
+.gallery-slide{
+    min-width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#111;
+}
+
+.gallery-slide img{
+    width:100%;
+    max-height:78vh;
+    object-fit:contain;
+    display:block;
+}
+
+.gallery-arrow{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:52px;
+    height:52px;
+    border:none;
+    border-radius:50%;
+    cursor:pointer;
+    background:rgba(0,0,0,.45);
+    color:#fff;
+    font-size:28px;
+    z-index:10;
+    transition:.25s;
+}
+
+.gallery-arrow:hover{
+    background:#d4af37;
+    color:#111;
+}
+
+.gallery-arrow.prev{
+    left:20px;
+}
+
+.gallery-arrow.next{
+    right:20px;
+}
+
+.gallery-nav{
+    display:flex;
+    gap:10px;
+    overflow-x:auto;
+    margin-top:18px;
+    padding-bottom:6px;
+}
+
+.gallery-nav::-webkit-scrollbar{
+    height:6px;
+}
+
+.gallery-thumb{
+    width:90px;
+    flex:none;
+    cursor:pointer;
+    opacity:.45;
+    transition:.3s;
+    border:2px solid transparent;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.gallery-thumb.active{
+    opacity:1;
+    border-color:#d4af37;
+}
+
+.gallery-thumb img{
+    width:100%;
+    height:120px;
+    object-fit:cover;
+    display:block;
+}
+
+.gallery-counter{
+    margin-top:16px;
+    text-align:center;
+    font-size:14px;
+    letter-spacing:2px;
+    color:#fff;
+}
+
+@media(max-width:768px){
+
+.gallery-arrow{
+    width:42px;
+    height:42px;
+    font-size:22px;
+}
+
+.gallery-thumb{
+    width:70px;
+}
+
+.gallery-thumb img{
+    height:90px;
+}
+
+.gallery-slide img{
+    max-height:65vh;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- LANGUAGE -->
+<div class="lang" onclick="toggleLang()">EN / CN</div>
+
+<!-- PAGE INDICATOR -->
+<div id="pageIndicator">HOME / CHERYL</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" onclick="setPage('HOME / CHERYL')">HOME</a>
+  <a href="#portfolio" onclick="setPage('PORTFOLIO')">PORTFOLIO</a>
+  <a href="#contact" onclick="setPage('CONTACT')">CONTACT</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+  <div class="hero-left reveal">
+    <img src="p1.jpg" class="active" alt="Cheryl cover 1">
+    <img src="p2.jpg" alt="Cheryl cover 2">
+    <img src="p3.jpg" alt="Cheryl cover 3">
+
+    <div class="hero-frame"></div>
+
+    <div class="hero-meta">
+      <div class="hero-chip">MODEL FILE</div>
+      <div class="hero-chip">PSB ACADEMY</div>
+      <div class="hero-chip">JB / SG / KL</div>
+    </div>
+
+    <div class="hero-counter">
+      <span>01 / 03</span>
+      <div class="hero-counter-line"></div>
+      <span>SELECTED COVER</span>
+    </div>
+  </div>
+
+  <div class="hero-right reveal">
+    <div class="box">
+      <div class="hero-kicker" id="heroKicker">Portfolio / Model Profile</div>
+
+      <h1>Cheryl</h1>
+
+      <div class="title-line"></div>
+
+      <div class="tag" id="tag">MODEL • COMMERCIAL • PORTRAIT • EVENT / CAR SHOW</div>
+
+      <!-- 学历单独放前面 -->
+      <div class="edu" id="eduBlock">
+        <div class="edu-row">
+          <span class="edu-bullet">•</span><span>IGCSE</span>
+          <span class="edu-bullet">•</span><span>Diploma</span>
+        </div>
+      </div>
+
+      <!-- 你的介绍内容：保留 -->
+      <div class="bio" id="bio">
+I am currently a university student at PSB Academy in Singapore, pursuing a Bachelor of Communication.
+
+Bachelor of Communication (PSB Academy, Singapore)
+
+I have experience in modeling, commercial shoots, event work and video production.
+      </div>
+
+      <div class="comp">
+        <div class="comp-item">
+          <div class="comp-label" id="labelAge">AGE</div>
+          <div class="comp-value">21</div>
+        </div>
+
+        <div class="comp-item">
+          <div class="comp-label" id="labelHeight">HEIGHT</div>
+          <div class="comp-value">155 cm</div>
+        </div>
+
+        <div class="comp-item">
+          <div class="comp-label" id="labelWeight">WEIGHT</div>
+          <div class="comp-value">39 kg</div>
+        </div>
+
+        <div class="comp-item">
+          <div class="comp-label" id="labelArea">AREA</div>
+          <div class="comp-value">JB / SG / KL</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio-section" id="portfolio">
+  <div class="section-title-wrap reveal">
+    <div>
+      <div class="section-kicker" id="portfolioKicker">Selected Works</div>
+      <h2 class="section-title" id="portfolioTitle">Portfolio</h2>
+    </div>
+    <div class="section-desc" id="portfolioDesc">
+      A curated visual archive featuring portrait, commercial and event / car show work.
+    </div>
+  </div>
+
+  <div class="types">
+
+    <!-- PORTRAIT -->
+    <div class="card reveal" style="background-image:url('cover1.jpg')" onclick="openViewer('portrait')">
+      <div class="card-glow"></div>
+      <div class="card-content">
+        <div class="card-top">
+          <div class="card-number">01 / PORTRAIT</div>
+          <div class="card-chip">10 Photos</div>
+        </div>
+
+        <div class="card-bottom">
+          <h3 id="portraitCardTitle">Portrait</h3>
+          <p id="portraitCardDesc">
+            Editorial portraits, soft beauty visuals and selected camera work.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMERCIAL -->
+    <div class="card reveal" style="background-image:url('cover2.jpg')" onclick="openViewer('commercial')">
+      <div class="card-glow"></div>
+      <div class="card-content">
+        <div class="card-top">
+          <div class="card-number">02 / COMMERCIAL</div>
+          <div class="card-chip">5 Videos</div>
+        </div>
+
+        <div class="card-bottom">
+          <h3 id="commercialCardTitle">Commercial</h3>
+          <p id="commercialCardDesc">
+            Commercial campaigns, brand visuals and short-form video productions.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- EVENT -->
+    <div class="card reveal" style="background-image:url('cover3.jpg')" onclick="openViewer('event')">
+      <div class="card-glow"></div>
+      <div class="card-content">
+        <div class="card-top">
+          <div class="card-number">03 / EVENT & CAR SHOW</div>
+          <div class="card-chip">10 Photos</div>
+        </div>
+
+        <div class="card-bottom">
+          <h3 id="eventCardTitle">Event / Car Show</h3>
+          <p id="eventCardDesc">
+            Event appearances, car show work and on-site promotional highlights.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== PORTRAIT VIEWER ===== -->
+<div id="portrait" class="viewer">
+
+<div class="close" onclick="closeViewer()">✕</div>
+
+<div class="viewer-inner">
+
+<div class="page-tag">
+PORTFOLIO / PORTRAIT
+</div>
+
+<h2 class="viewer-title">
+Portrait
+</h2>
+
+<div class="viewer-desc">
+A selected portrait lookbook featuring editorial portrait works.
+</div>
+
+<div class="portrait-gallery">
+
+<div class="gallery-stage">
+
+<button class="gallery-arrow prev">
+‹
+</button>
+
+<div class="gallery-track">
+
+<div class="gallery-slide">
+<img src="p4.jpg">
+</div>
+
+<div class="gallery-slide">
+<img src="p5.jpg">
+</div>
+
+<div class="gallery-slide">
+<img src="p6.jpg">
+</div>
+
+<div class="gallery-slide">
+<img src="p7.jpg">
+</div>
+
+<div class="gallery-slide">
+<img src="p8.jpg">
+</div>
+
+<div class="gallery-slide">
+<img src="p9.jpg">
+</div>
+
+<div class="gallery-slide">
+<img src="p10.jpg">
+</div>
+
+<div class="gallery-slide">
+<img src="p11.jpg">
+</div>
+
+<div class="gallery-slide">
+<img src="p12.jpg">
+</div>
+
+<div class="gallery-slide">
+<img src="p13.jpg">
+</div>
+
+</div>
+
+<button class="gallery-arrow next">
+›
+</button>
+
+</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== COMMERCIAL VIEWER ===== -->
+<div id="commercial" class="viewer">
+  <div class="close" onclick="closeViewer()">✕</div>
+
+  <div class="viewer-inner">
+    <div class="page-tag" id="commercialTag">PORTFOLIO / COMMERCIAL</div>
+    <h2 class="viewer-title" id="commercialViewerTitle">Commercial</h2>
+    <div class="viewer-desc" id="commercialViewerDesc">
+      A curated collection of commercial video work, including campaign visuals, branded content and short-form productions.
+    </div>
+
+    <div class="video-list">
+      <div class="video-item">
+        <div class="video-head">
+          <div class="video-no">01 / COMMERCIAL FILM</div>
+          <div class="video-title">Selected Brand Video</div>
+        </div>
+        <div class="video-frame">
+          <video controls playsinline src="v1.mp4"></video>
+        </div>
+      </div>
+
+      <div class="video-item">
+        <div class="video-head">
+          <div class="video-no">02 / COMMERCIAL FILM</div>
+          <div class="video-title">Selected Brand Video</div>
+        </div>
+        <div class="video-frame">
+          <video controls playsinline src="v2.mp4"></video>
+        </div>
+      </div>
+
+      <div class="video-item">
+        <div class="video-head">
+          <div class="video-no">03 / COMMERCIAL FILM</div>
+          <div class="video-title">Selected Brand Video</div>
+        </div>
+        <div class="video-frame">
+          <video controls playsinline src="v3.mp4"></video>
+        </div>
+      </div>
+
+      <div class="video-item">
+        <div class="video-head">
+          <div class="video-no">04 / COMMERCIAL FILM</div>
+          <div class="video-title">Selected Brand Video</div>
+        </div>
+        <div class="video-frame">
+          <video controls playsinline src="v4.mp4"></video>
+        </div>
+      </div>
+
+      <div class="video-item">
+        <div class="video-head">
+          <div class="video-no">05 / COMMERCIAL FILM</div>
+          <div class="video-title">Selected Brand Video</div>
+        </div>
+        <div class="video-frame">
+          <video controls playsinline src="v5.mp4"></video>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== EVENT VIEWER ===== -->
+<div id="event" class="viewer">
+  <div class="close" onclick="closeViewer()">✕</div>
+
+  <div class="viewer-inner">
+    <div class="page-tag" id="eventTag">PORTFOLIO / EVENT & CAR SHOW</div>
+    <h2 class="viewer-title" id="eventViewerTitle">Event / Car Show</h2>
+    <div class="viewer-desc" id="eventViewerDesc">
+      A visual archive of event appearances and car show highlights, presented in a refined editorial sequence.
+    </div>
+
+    <div class="lookbook-list">
+      <div class="lookbook-item">
+        <div class="lookbook-no">01</div>
+        <div class="lookbook-media"><img src="e1.jpg" alt="Event 1"></div>
+      </div>
+
+      <div class="lookbook-item">
+        <div class="lookbook-no">02</div>
+        <div class="lookbook-media"><img src="e2.jpg" alt="Event 2"></div>
+      </div>
+
+      <div class="lookbook-item">
+        <div class="lookbook-no">03</div>
+        <div class="lookbook-media"><img src="e3.jpg" alt="Event 3"></div>
+      </div>
+
+      <div class="lookbook-item">
+        <div class="lookbook-no">04</div>
+        <div class="lookbook-media"><img src="e4.jpg" alt="Event 4"></div>
+      </div>
+
+      <div class="lookbook-item">
+        <div class="lookbook-no">05</div>
+        <div class="lookbook-media"><img src="e5.jpg" alt="Event 5"></div>
+      </div>
+
+      <div class="lookbook-item">
+        <div class="lookbook-no">06</div>
+        <div class="lookbook-media"><img src="e6.jpg" alt="Event 6"></div>
+      </div>
+
+      <div class="lookbook-item">
+        <div class="lookbook-no">07</div>
+        <div class="lookbook-media"><img src="e7.jpg" alt="Event 7"></div>
+      </div>
+
+      <div class="lookbook-item">
+        <div class="lookbook-no">08</div>
+        <div class="lookbook-media"><img src="e8.jpg" alt="Event 8"></div>
+      </div>
+
+      <div class="lookbook-item">
+        <div class="lookbook-no">09</div>
+        <div class="lookbook-media"><img src="e9.jpg" alt="Event 9"></div>
+      </div>
+
+      <div class="lookbook-item">
+        <div class="lookbook-no">10</div>
+        <div class="lookbook-media"><img src="e10.jpg" alt="Event 10"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<footer id="contact">
+  <div class="contact-wrap reveal">
+    <div class="contact-top">
+      <div class="contact-title-wrap">
+        <div class="section-kicker" id="contactKicker">Professional Contact</div>
+        <h2 id="contactTitle">Contact</h2>
+      </div>
+
+      <div class="contact-text" id="contactText">
+        For professional modelling bookings, commercial campaigns, event appearances and brand collaborations, please feel free to contact me via the platforms below.
+      </div>
+    </div>
+
+    <div class="social">
+      <a href="https://www.instagram.com/_cheryl05?igsh=MW1kc3J3a2VkaGx1OQ%3D%3D&utm_source=qr" target="_blank">
+        <i class="fa-brands fa-instagram"></i>
+        <span>Instagram</span>
+      </a>
+
+      <a href="https://wa.me/601169770681" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>WhatsApp</span>
+      </a>
+    </div>
+
+    <div class="contact-bottom-tag" id="contactBottomTag">
+      Cheryl / Model Portfolio / Available for selected projects & collaborations
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================= HERO SLIDER ================= */
+const slides = document.querySelectorAll(".hero-left img");
+const heroCounter = document.querySelector(".hero-counter span");
+let currentSlide = 0;
+
+setInterval(()=>{
+  slides[currentSlide].classList.remove("active");
+  currentSlide = (currentSlide + 1) % slides.length;
+  slides[currentSlide].classList.add("active");
+
+  if(heroCounter){
+    heroCounter.textContent = String(currentSlide + 1).padStart(2, "0") + " / 03";
+  }
+}, 6000);
+
+/* ================= VIEWER OPEN / CLOSE ================= */
+function openViewer(id){
+  document.getElementById(id).classList.add("active");
+  document.body.style.overflow = "hidden";
+
+  if(id === "portrait") setPage(currentLang === "cn" ? "作品集 / 平面" : "PORTFOLIO / PORTRAIT");
+  if(id === "portrait") initPortraitSlider();
+  if(id === "commercial") setPage(currentLang === "cn" ? "作品集 / 商业" : "PORTFOLIO / COMMERCIAL");
+  if(id === "event") setPage(currentLang === "cn" ? "作品集 / 活动与车展" : "PORTFOLIO / EVENT & CAR SHOW");
+}
+
+function closeViewer(){
+  document.querySelectorAll(".viewer").forEach(v => v.classList.remove("active"));
+  document.body.style.overflow = "";
+  setPage(currentLang === "cn" ? "首页 / Cheryl" : "HOME / CHERYL");
+}
+
+/* ESC close */
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape"){
+    closeViewer();
+  }
+});
+
+/* ================= PAGE INDICATOR ================= */
+function setPage(text){
+  document.getElementById("pageIndicator").innerText = text;
+}
+
+/* ================= REVEAL ANIMATION ================= */
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+    }
+  });
+},{threshold:0.15});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+/* ================= LANGUAGE TOGGLE ================= */
+let currentLang = "en";
+
+function toggleLang(){
+  currentLang = currentLang === "en" ? "cn" : "en";
+
+  if(currentLang === "cn"){
+    /* page */
+    setPage("首页 / Cheryl");
+
+    /* hero */
+    document.getElementById("heroKicker").innerText = "作品集 / 模特资料";
+    document.getElementById("tag").innerText = "模特 • 商业 • 平面 • 活动 / 车展";
+
+    document.getElementById("bio").innerText =
+`我目前就读于新加坡 PSB Academy 的 Bachelor of Communication。
+
+Bachelor of Communication（PSB Academy，新加坡）
+
+拥有模特、商业拍摄、活动工作与视频拍摄经验。`;
+
+    /* comp labels */
+    document.getElementById("labelAge").innerText = "年龄";
+    document.getElementById("labelHeight").innerText = "身高";
+    document.getElementById("labelWeight").innerText = "体重";
+    document.getElementById("labelArea").innerText = "地区";
+
+    /* portfolio */
+    document.getElementById("portfolioKicker").innerText = "精选作品";
+    document.getElementById("portfolioTitle").innerText = "作品集";
+    document.getElementById("portfolioDesc").innerText = "精选收录平面、商业与活动 / 车展相关作品。";
+
+    document.getElementById("portraitCardTitle").innerText = "Portrait";
+    document.getElementById("portraitCardDesc").innerText = "平面拍摄、人像视觉与镜头作品展示。";
+
+    document.getElementById("commercialCardTitle").innerText = "Commercial";
+    document.getElementById("commercialCardDesc").innerText = "商业拍摄、品牌视觉与短视频作品。";
+
+    document.getElementById("eventCardTitle").innerText = "Event / Car Show";
+    document.getElementById("eventCardDesc").innerText = "活动出席、车展工作与现场宣传相关作品。";
+
+    /* portrait viewer */
+    document.getElementById("portraitTag").innerText = "作品集 / 平面";
+    document.getElementById("portraitViewerTitle").innerText = "Portrait";
+    document.getElementById("portraitViewerDesc").innerText = "精选 10 张平面作品，以更整齐的 editorial 方式呈现，方便浏览不同横图与直图。";
+
+    /* commercial viewer */
+    document.getElementById("commercialTag").innerText = "作品集 / 商业";
+    document.getElementById("commercialViewerTitle").innerText = "Commercial";
+    document.getElementById("commercialViewerDesc").innerText = "收录商业拍摄、品牌合作与短视频相关作品。";
+
+    /* event viewer */
+    document.getElementById("eventTag").innerText = "作品集 / 活动与车展";
+    document.getElementById("eventViewerTitle").innerText = "Event / Car Show";
+    document.getElementById("eventViewerDesc").innerText = "收录活动现场、车展工作与相关宣传视觉内容。";
+
+    /* contact */
+    document.getElementById("contactKicker").innerText = "联络方式";
+    document.getElementById("contactTitle").innerText = "Contact";
+    document.getElementById("contactText").innerText =
+      "如有模特工作邀约、商业拍摄、活动合作或品牌合作，欢迎通过以下平台与我联系。";
+    document.getElementById("contactBottomTag").innerText =
+      "Cheryl / 模特作品集 / 可接洽精选合作与项目";
+  }else{
+    /* page */
+    setPage("HOME / CHERYL");
+
+    /* hero */
+    document.getElementById("heroKicker").innerText = "Portfolio / Model Profile";
+    document.getElementById("tag").innerText = "MODEL • COMMERCIAL • PORTRAIT • EVENT / CAR SHOW";
+
+    document.getElementById("bio").innerText =
+`I am currently a university student at PSB Academy in Singapore, pursuing a Bachelor of Communication.
+
+Bachelor of Communication (PSB Academy, Singapore)
+
+I have experience in modeling, commercial shoots, event work and video production.`;
+
+    /* comp labels */
+    document.getElementById("labelAge").innerText = "AGE";
+    document.getElementById("labelHeight").innerText = "HEIGHT";
+    document.getElementById("labelWeight").innerText = "WEIGHT";
+    document.getElementById("labelArea").innerText = "AREA";
+
+    /* portfolio */
+    document.getElementById("portfolioKicker").innerText = "Selected Works";
+    document.getElementById("portfolioTitle").innerText = "Portfolio";
+    document.getElementById("portfolioDesc").innerText =
+      "A curated visual archive featuring portrait, commercial and event / car show work.";
+
+    document.getElementById("portraitCardTitle").innerText = "Portrait";
+    document.getElementById("portraitCardDesc").innerText =
+      "Editorial portraits, soft beauty visuals and selected camera work.";
+
+    document.getElementById("commercialCardTitle").innerText = "Commercial";
+    document.getElementById("commercialCardDesc").innerText =
+      "Commercial campaigns, brand visuals and short-form video productions.";
+
+    document.getElementById("eventCardTitle").innerText = "Event / Car Show";
+    document.getElementById("eventCardDesc").innerText =
+      "Event appearances, car show work and on-site promotional highlights.";
+
+    /* portrait viewer */
+    document.getElementById("portraitTag").innerText = "PORTFOLIO / PORTRAIT";
+    document.getElementById("portraitViewerTitle").innerText = "Portrait";
+    document.getElementById("portraitViewerDesc").innerText =
+      "A selected portrait lookbook featuring 10 images arranged in a clean editorial sequence for a more polished and premium viewing experience.";
+
+    /* commercial viewer */
+    document.getElementById("commercialTag").innerText = "PORTFOLIO / COMMERCIAL";
+    document.getElementById("commercialViewerTitle").innerText = "Commercial";
+    document.getElementById("commercialViewerDesc").innerText =
+      "A curated collection of commercial video work, including campaign visuals, branded content and short-form productions.";
+
+    /* event viewer */
+    document.getElementById("eventTag").innerText = "PORTFOLIO / EVENT & CAR SHOW";
+    document.getElementById("eventViewerTitle").innerText = "Event / Car Show";
+    document.getElementById("eventViewerDesc").innerText =
+      "A visual archive of event appearances and car show highlights, presented in a refined editorial sequence.";
+
+    /* contact */
+    document.getElementById("contactKicker").innerText = "Professional Contact";
+    document.getElementById("contactTitle").innerText = "Contact";
+    document.getElementById("contactText").innerText =
+      "For professional modelling bookings, commercial campaigns, event appearances and brand collaborations, please feel free to contact me via the platforms below.";
+    document.getElementById("contactBottomTag").innerText =
+      "Cheryl / Model Portfolio / Available for selected projects & collaborations";
+  }
+}
+
+let index = 0;
+
+function initPortraitSlider(){
+  const track = document.querySelector("#portrait .gallery-track");
+  const slides = document.querySelectorAll("#portrait .gallery-slide");
+  const nextBtn = document.querySelector("#portrait .gallery-arrow.next");
+  const prevBtn = document.querySelector("#portrait .gallery-arrow.prev");
+
+  index = 0;
+
+  nextBtn.onclick = () => {
+    index = (index + 1) % slides.length;
+    track.style.transform = `translateX(-${index * 100}%)`;
+  };
+
+  prevBtn.onclick = () => {
+    index = (index - 1 + slides.length) % slides.length;
+    track.style.transform = `translateX(-${index * 100}%)`;
+  };
+}
+
+</script>
+</body>
+</html>
